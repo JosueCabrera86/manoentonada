@@ -21,13 +21,13 @@ function ClasesExtraModal({ material, nivelUsuario = 20 }) {
       ],
       img: "/imgminis/1_introductoria_infografia.webp",
     },
-    {
+   /* {
       categoria: 1,
       tipo: "video",
       title: "Clase 1. Introductoria",
       video: "https://www.youtube.com/embed/u2OEmNMYTCw",
       img: "/imgminis/1_introductoria_clase.webp",
-    },
+    },*/
     {
       categoria: 4,
       tipo: "video",

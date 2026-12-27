@@ -46,7 +46,7 @@ function AboutMe() {
         <>
           <p className="text-xl md:text-lg mb-4">
             También es actriz, productora y licenciada en relaciones públicas e
-            institucionales. En Yoga facial se certica en las siguientes
+            institucionales. En Yoga facial se certifica en las siguientes
             especialidades de SFY:
           </p>
 

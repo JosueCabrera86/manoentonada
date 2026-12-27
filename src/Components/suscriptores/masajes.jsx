@@ -50,13 +50,13 @@ function MasajesModal({ material, nivelUsuario = 20 }) {
       pdf: ["Acupresion-avanzados.webp"],
       img: "/imgminis/2_infografiaacupresion_masaje.webp",
     },
-    {
+    /*{
       categoria: 20,
       tipo: "video",
       title: "6. Acupresión avanzada",
       video: "https://www.youtube.com/embed/BoCZ0nkv58M",
       img: "/imgminis/6_acupresion_masaje.webp",
-    },
+    },*/
   ];
 
   const masajesFiltrados = (
