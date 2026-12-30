@@ -216,7 +216,8 @@ export default function RecuperarContrasena({ correoInicial = "", onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4 overflow-y-auto">
+   <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">   
+   
       <section
         ref={dialogo}
         role="dialog"
@@ -239,7 +240,7 @@ export default function RecuperarContrasena({ correoInicial = "", onClose }) {
           <img
             src="/imagenes/logo_manoentonadas.png"
             alt="Mano Entonada"
-            className="w-16 mb-3"
+            className="w-20 mb-3"
           />
           <h2
             id="titulo-recuperacion"
