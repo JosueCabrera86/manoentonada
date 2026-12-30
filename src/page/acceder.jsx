@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { PiEnvelopeSimple, PiLock, PiEye, PiEyeSlash } from "react-icons/pi";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate,  useSearchParams, } from "react-router-dom";
 import { supabase } from "../Components/client/supabaseClient";
+import RecuperarContrasena from "./recuperarContrasena";
 
 const Acceder = () => {
   const [email, setEmail] = useState("");
@@ -10,7 +11,22 @@ const Acceder = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
+  const mostrarRecuperacion =
+    searchParams.get("recuperar") === "1";
+
+  const cambiarRecuperacion = (abierto) => {
+  const params = new URLSearchParams(searchParams);
+
+    if (abierto) {  
+      params.set("recuperar", "1");
+    } else   {
+      params.delete("recuperar");
+    }
+
+    setSearchParams(params, { replace: true });
+  };
   const Loader = () => (
     <div className="relative w-full h-1 bg-gray-300 rounded overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0d9488] to-transparent animate-[progress_1s_ease-in-out_infinite]"></div>
@@ -161,6 +177,12 @@ const Acceder = () => {
             </div>
 
             <button
+              type="button"
+              onClick={() => cambiarRecuperacion(true)}
+              className="block w-full text-sm text-right text-[#4B5320] font-medium hover:underline">
+              ¿Olvidaste tu contraseña?
+            </button>
+            <button
               type="submit"
               className="w-full bg-[#9eb0a2] text-white font-semibold py-3 rounded-full hover:bg-[#8da092] transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:scale-95 mt-4"
             >
@@ -179,6 +201,12 @@ const Acceder = () => {
           </p>
         </div>
       </div>
+      {mostrarRecuperacion && (
+        <RecuperarContrasena
+          correoInicial={email}
+          onClose={() => cambiarRecuperacion(false)}
+          />
+          )}
     </div>
   );
 };
